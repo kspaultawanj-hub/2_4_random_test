@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>สุ่มโจทย์ปฏิบัติการ ESP32 MicroPython</title>
+<meta name="claude:search" content="เว็บแอปสุ่มโจทย์ปฏิบัติการ ESP32 MicroPython บน Wokwi จากรหัสนักเรียน ได้ 5 ข้อ (ง่าย 1 ปานกลาง 3 ยาก 1) จากคลัง 45 ข้อ มีปุ่มคัดลอกชุดโจทย์ ธีมสีเขียวแบบแผงวงจร">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff;--card:#fff;--tx:#000;--mu:#3d4a42;--bd:#238B45;--ac:#238B45;--ad:#005A32;--act:#fff;--hd:#000;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#0a120d;--tx:#f2f7f4;--mu:#9db3a5;--bd:#005A32;--hd:#005A32;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000;--card:#0a120d;--tx:#f2f7f4;--mu:#9db3a5;--bd:#005A32;--hd:#005A32;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans Thai","Sarabun",system-ui,sans-serif;line-height:1.6}
+header{background:var(--hd);color:#fff;border-bottom:4px solid var(--ac);padding:18px 16px}
+header div{max-width:780px;margin:0 auto}
+h1{font-size:1.35rem;margin:0 0 2px}
+.sub{color:#cfe6d7;font-size:.9rem;margin:0}
+main{max-width:780px;margin:0 auto;padding:18px 16px 48px}
+.card{background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--ac);border-radius:10px;padding:16px;margin-bottom:14px}
+label{display:block;font-weight:700;margin-bottom:6px}
+input,textarea{width:100%;padding:10px 12px;font-size:1rem;border:2px solid var(--ad);border-radius:8px;background:var(--bg);color:var(--tx);font-family:inherit}
+input:focus,textarea:focus{outline:3px solid var(--ac);outline-offset:1px}
+textarea{min-height:130px;font-family:ui-monospace,Menlo,monospace;font-size:.85rem}
+button{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:10px 18px;font-size:1rem;font-weight:700;cursor:pointer;font-family:inherit}
+button:hover{background:var(--ad)}
+button.s{background:transparent;color:var(--ac);border:2px solid var(--ac)}
+button.s:hover{background:var(--ad);color:#fff;border-color:var(--ad)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.err{color:var(--tx);font-weight:700;font-size:.9rem;min-height:1.3em;margin-top:6px}
+.err:not(:empty)::before{content:"⚠ ";color:var(--ac)}
+.rules{font-size:.85rem;color:var(--mu);margin:10px 0 0;padding-left:18px}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 10px;border-radius:99px;margin-right:8px}
+.e{background:#238B45;color:#fff}.m{background:#005A32;color:#fff}.h{background:#000;color:#fff;outline:1px solid #238B45}
+.q h3{margin:6px 0 8px;font-size:1.05rem}
+.q p{margin:6px 0}
+.k{color:var(--ac);font-size:.85rem;font-weight:700}
+.hide{display:none}
+.ok{color:var(--ac);font-weight:700;margin-left:8px}
+.name{font-size:1.2rem;font-weight:700}
+.adm{margin-top:14px;font-size:.85rem}
+.hint{color:var(--mu);font-size:.85rem;margin:4px 0 8px}
+</style>
+</head>
+<body>
+<header><div><h1>🔌 สุ่มโจทย์ปฏิบัติการ ESP32 (MicroPython)</h1>
+<p class="sub">ใช้ Wokwi · MicroPython เท่านั้น · ไม่มี Servo และไม่มี IoT/Wi-Fi</p></div></header>
+<main>
+
+<section id="s1" class="card">
+<label for="sid">รหัสนักเรียน</label>
+<input id="sid" inputmode="text" autocomplete="off" maxlength="12" placeholder="เช่น 12345">
+<div id="err" class="err"></div>
+<div class="row"><button id="go">ยืนยันและสุ่มโจทย์</button></div>
+<ul class="rules">
+<li>รหัสเดิมจะได้ชุดโจทย์เดิมเสมอ (สุ่มจากรหัส ไม่เปลี่ยนเมื่อรีเฟรช)</li>
+<li>ได้ 5 ข้อ: ง่าย 1 · ปานกลาง 3 · ยาก 1</li>
+<li>อนุญาตให้ใช้ AI ช่วยเขียนโค้ดได้ แต่ต้องอธิบายการต่อวงจร เหตุผลการเลือกขา GPIO และตรรกะของโค้ดได้</li>
+</ul>
+</section>
+
+<section id="s2" class="hide">
+<div class="card"><div id="nm" class="name"></div><div id="who" class="k"></div>
+<div class="row"><button id="cp">📋 คัดลอกชุดโจทย์</button><button id="back" class="s">เปลี่ยนรหัส</button><span id="cpok" class="ok"></span></div></div>
+<div id="list"></div>
+</section>
+</main>
+
+<script id="roster" type="application/json">[["17316", "จูเนียร์"], ["17317", "ต้นน้ำ"], ["17319", "เคเลิฟ"], ["17321", "ปุณ"], ["17322", "การันต์"], ["17327", "เอก"], ["17329", "ไมค์"], ["17330", "บอส"], ["17331", "ดาก้อน"], ["17332", "แบงค์"], ["17333", "ซัมเมอร์"], ["17334", "ธีร์"], ["17365", "เติ๊ส"], ["17366", "ออสติน"], ["17436", "ไบโอ"], ["14574", "เฟรช"], ["15342", "ครีม"], ["15361", "ปิ่น"], ["15540", "ยูจิน"], ["15906", "อันอัน"], ["17318", "ใบบัว"], ["17320", "ซี"], ["17324", "จันทร์เจ้า"], ["17325", "ชีน"], ["17326", "แพร"], ["17524", "ผักหวาน"], ["14338", "โอริว"], ["14384", "ใบบุญ"], ["14389", "ชิโน"], ["14402", "คีน-คีน"], ["14487", "พัช"], ["14648", "ภีม"], ["15286", "ยอง มิน"], ["15891", "วาชิ"], ["17290", "ธัญญ์"], ["17291", "เฟรนด์"], ["17295", "เหรียญ"], ["17296", "อั่งเป่า"], ["17297", "ปาล์ม"], ["14654", "เต้ย"], ["15464", "เบล"], ["17023", "ไหมฟ้า"], ["17293", "เฟรม"]]</script>
+<script>
+// เปลี่ยน SALT เพื่อให้การสุ่มต่างจากเทอม/ห้องอื่น
+var SALT="esp32-mp-2569";
+var LV={e:"ง่าย",m:"ปานกลาง",h:"ยาก"};
+// [ระดับ, ชื่อ, งานที่ต้องทำ, อุปกรณ์บน Wokwi, เกณฑ์/คำใบ้]
+var B=[
+["e","ไฟจราจร 3 สี","ใช้ LED แดง/เหลือง/เขียว วนทำงานเหมือนไฟจราจร (เขียว 5 วินาที เหลือง 2 วินาที แดง 5 วินาที) วนซ้ำตลอด","ESP32, LED 3 สี, R 220Ω x3","เลือกขา GPIO ที่เป็นเอาต์พุตได้ปกติ หลีกเลี่ยงขา strapping เช่น 0, 2, 12, 15"],
+["e","ปุ่มกดสลับไฟ (Toggle)","กดปุ่ม 1 ครั้ง LED เปลี่ยนสถานะ ติด↔ดับ โดยกดค้างต้องไม่สลับรัว","ESP32, LED, Pushbutton","ใช้ Pin.PULL_UP และจำสถานะปุ่มรอบก่อนหน้า"],
+["e","กดค้างติด ปล่อยดับ","LED ติดเมื่อกดปุ่มค้าง และดับทันทีเมื่อปล่อย พร้อมพิมพ์สถานะปุ่มทาง Serial","ESP32, LED, Pushbutton","ปุ่มแบบ PULL_UP อ่านได้ 0 เมื่อกด"],
+["e","เล่นโน้ตโด เร มี","ใช้ Buzzer เล่นโน้ต โด เร มี ฟา ซอล ลา ที โด ทีละตัว ตัวละ 0.4 วินาที","ESP32, Buzzer","ใช้ PWM ปรับ freq ตามโน้ต (262–523 Hz) และ duty ประมาณ 512"],
+["e","อ่านค่า Potentiometer","อ่านค่าและแสดงทาง Serial ทุก 0.5 วินาที ทั้งค่าดิบ 0–4095 และเปอร์เซ็นต์","ESP32, Potentiometer","ใช้ขา ADC1 และตั้ง atten ให้อ่านได้เต็มช่วง 3.3V"],
+["e","หรี่ไฟด้วย Potentiometer","หมุนปุ่มปรับความสว่าง LED แบบ PWM ตามค่าที่อ่านได้","ESP32, Potentiometer, LED","แปลงช่วงค่า ADC เป็นช่วง duty ของ PWM ให้ถูกสเกล"],
+["e","ไฟวิ่ง 4 ดวง ไป-กลับ","LED 4 ดวงติดไล่จากซ้ายไปขวา แล้วย้อนกลับ ครั้งละ 1 ดวง ดวงละ 0.2 วินาที","ESP32, LED x4, R x4","เก็บ Pin ไว้ใน list แล้ววนลูปไป-กลับ"],
+["e","นับจำนวนการกดปุ่ม","นับจำนวนครั้งที่กดปุ่มและแสดงทาง Serial เมื่อนับถึง 10 ให้รีเซ็ตกลับ 0","ESP32, Pushbutton","นับเฉพาะขอบขาลง (กดครั้งเดียวนับ 1)"],
+["e","สัญญาณ SOS","LED กะพริบรหัสมอร์ส SOS (··· −−− ···) แล้วหยุด 3 วินาที วนซ้ำ","ESP32, LED","จุด = 0.2 วินาที ขีด = 0.6 วินาที เขียนเป็นฟังก์ชันเพื่อลดโค้ดซ้ำ"],
+["e","ไฟกลางคืนด้วย LDR","เมื่อแสงน้อยกว่าค่าที่กำหนด LED ติดเอง เมื่อสว่างให้ดับ","ESP32, LDR Module, LED","อ่านจาก AO หรือ DO ก็ได้ แต่ต้องอธิบายว่าเลือกเพราะอะไร"],
+["e","ปุ่มเปิด-ปุ่มปิด","ใช้ 2 ปุ่ม: ปุ่ม A กดแล้ว LED ติด ปุ่ม B กดแล้ว LED ดับ และคงสถานะไว้","ESP32, Pushbutton x2, LED","สถานะคงอยู่หลังปล่อยปุ่ม ใช้ตัวแปรเก็บสถานะ"],
+["e","Buzzer ตอบรับการกด","เมื่อกดปุ่ม Buzzer ร้องสั้น 2 ครั้ง (0.1 วินาที เว้น 0.1 วินาที)","ESP32, Buzzer, Pushbutton","ถ้าใช้ Buzzer แบบแอคทีฟ ให้ใช้ Pin.value ได้เลย"],
+["e","RGB LED วนสี","RGB LED เปลี่ยนสี แดง→เขียว→น้ำเงิน→ขาว สีละ 1 วินาที","ESP32, RGB LED (Common Cathode), R x3","ตรวจชนิด Common Anode/Cathode ว่าต้องกลับค่า logic หรือไม่"],
+["e","บอกระดับ 3 โซน","แบ่งค่า Potentiometer เป็น 3 โซน (ต่ำ/กลาง/สูง) แล้วให้ LED เขียว/เหลือง/แดงติดตามโซน","ESP32, Potentiometer, LED x3","กำหนดเกณฑ์ที่ 1/3 และ 2/3 ของช่วง ADC"],
+["e","บาร์กราฟ 5 ระดับ","หมุน Potentiometer ให้ LED ติดสะสม 0–5 ดวง ตามระดับ","ESP32, Potentiometer, LED x5","คำนวณจำนวนดวงที่ติดจากค่า ADC แล้ววนลูปสั่ง LED"],
+
+["m","DHT22 + ไฟเตือนร้อน","อ่านอุณหภูมิ/ความชื้นทุก 2 วินาที แสดงทาง Serial ถ้าเกิน 30°C ให้ LED แดงติด","ESP32, DHT22, LED","DHT22 อ่านถี่กว่า 2 วินาทีไม่ได้ ครอบ try/except กันอ่านพลาด"],
+["m","DHT22 แสดงบน OLED","แสดงอุณหภูมิและความชื้นบนจอ OLED SSD1306 อัปเดตทุก 2 วินาที พร้อมหน่วย","ESP32, DHT22, OLED SSD1306 (I2C)","ใช้ขา I2C ของ ESP32 (SDA 21, SCL 22) และ fill(0) ก่อนวาดใหม่"],
+["m","เครื่องวัดระยะและเสียงเตือน","วัดระยะด้วย HC-SR04 แสดง Serial ยิ่งใกล้ Buzzer ยิ่งร้องถี่","ESP32, HC-SR04, Buzzer","ใช้ time_pulse_us วัด echo; ระยะ(cm) = เวลา(µs) × 0.0343 / 2"],
+["m","เซนเซอร์ช่วยถอยรถ","ระยะ >100 cm ไฟเขียว 30–100 cm ไฟเหลือง <30 cm ไฟแดง + Buzzer","ESP32, HC-SR04, LED x3, Buzzer","Echo ของ HC-SR04 ส่ง 5V ในจริงควรลดแรงดัน ให้ตอบเหตุผลได้"],
+["m","โวลต์มิเตอร์บน LCD","อ่านแรงดันจาก Potentiometer แสดงเป็นโวลต์ (0.00–3.30 V) บน LCD I2C 16x2","ESP32, Potentiometer, LCD1602 I2C","แปลงค่า ADC เป็นโวลต์ และจัดรูปทศนิยม 2 ตำแหน่ง"],
+["m","LED หายใจ 3 ความเร็ว","LED ค่อยๆ สว่าง-หรี่ด้วย PWM กดปุ่มเพื่อสลับความเร็ว ช้า/กลาง/เร็ว","ESP32, LED, Pushbutton","เปลี่ยนค่าหน่วงต่อสเต็ป และต้องมีการ debounce ปุ่ม"],
+["m","Debounce ปุ่มด้วย ticks_ms","สร้างฟังก์ชันอ่านปุ่มแบบ debounce 50 ms โดยไม่ใช้ sleep ค้าง แล้วนับการกดแสดง Serial","ESP32, Pushbutton","ใช้ time.ticks_ms และ ticks_diff เปรียบเทียบเวลา"],
+["m","State Machine ไฟจราจรคนข้าม","ไฟจราจรปกติ เมื่อกดปุ่มคนข้ามถนน ให้เปลี่ยนเป็นแดงรถและเขียวคนข้ามหลังรอ 3 วินาที","ESP32, LED x5, Pushbutton","กำหนดสถานะเป็นค่าคงที่ และเปลี่ยนสถานะตามเวลา/เหตุการณ์"],
+["m","ตู้ล็อกรหัสปุ่มกด","ใช้ 3 ปุ่ม กดรหัสถูกลำดับ 4 ครั้ง ถูก→LED เขียว ผิด→Buzzer และเริ่มใหม่","ESP32, Pushbutton x3, LED, Buzzer","เก็บลำดับที่กดไว้ใน list แล้วเทียบกับรหัสเมื่อกดครบ"],
+["m","DHT11 ค่าเฉลี่ย 5 ครั้ง","อ่าน DHT11 ต่อเนื่อง เก็บ 5 ค่าล่าสุด แสดงค่าเฉลี่ยทุกครั้งที่อ่านใหม่","ESP32, DHT11","ใช้ list เป็น buffer และตัดค่าที่เก่าที่สุดออก"],
+["m","เธอร์มิน Potentiometer","หมุน Potentiometer ให้ Buzzer เปลี่ยนความถี่ต่อเนื่อง 200–2000 Hz และกดปุ่มเพื่อปิดเสียง","ESP32, Potentiometer, Buzzer, Pushbutton","สเกลค่า ADC เป็นความถี่ ใช้ PWM.freq()"],
+["m","เทอร์โมมิเตอร์ NTC","อ่านอุณหภูมิจาก NTC แสดงเป็น °C ทาง Serial และเปิด LED เมื่อต่ำกว่า 20°C","ESP32, NTC Temperature Sensor","ใช้สมการ Beta/Steinhart–Hart ตามที่ Wokwi กำหนดค่า BETA"],
+["m","บาร์ระดับน้ำบน OLED","ใช้ HC-SR04 วัดระดับ (ถังลึก 30 cm) แล้วแสดงบาร์เปอร์เซ็นต์บน OLED","ESP32, HC-SR04, OLED SSD1306","แปลงระยะเป็น % น้ำ และ clamp ค่าไว้ในช่วง 0–100"],
+["m","กดสั้น-กดยาว","กดปุ่มสั้น (<0.8 วินาที) สลับ LED1 กดยาว (≥0.8 วินาที) สลับ LED2","ESP32, Pushbutton, LED x2","วัดเวลาตั้งแต่กดจนปล่อยด้วย ticks_ms"],
+["m","ตัวนับ 7-Segment","ใช้ 7-Segment 1 หลัก นับ 0–9 กดปุ่มเพิ่มค่า ถึง 9 แล้วกลับ 0","ESP32, 7-Segment, R x7, Pushbutton","สร้างตาราง pattern ของตัวเลข 0–9 ไว้ใน list/tuple"],
+
+["h","LED 3 ดวง คนละจังหวะ (Non-blocking)","LED A/B/C กะพริบทุก 300/700/1100 ms พร้อมกัน และปุ่มกดยังตอบสนองทันที ห้ามใช้ sleep","ESP32, LED x3, Pushbutton","เก็บ last time ของแต่ละงาน แล้วเทียบด้วย ticks_diff ในลูปหลัก"],
+["h","กรองสัญญาณ Median + Moving Average","อ่านค่า Potentiometer หรือ HC-SR04 แล้วกรองด้วย median 5 จุด ต่อด้วย moving average แสดงค่าดิบเทียบค่ากรอง","ESP32, Potentiometer หรือ HC-SR04","เก็บ buffer ด้วย list และเรียงหาค่ากลาง อธิบายผลของการกรองได้"],
+["h","ตู้เย็นจำลอง (Hysteresis)","DHT22 คุมรีเลย์ (คอมเพรสเซอร์) เปิดเมื่อ >8°C ปิดเมื่อ <4°C และกดปุ่มเปิดประตูค้างเกิน 5 วินาที Buzzer เตือน","ESP32, DHT22, Relay, Pushbutton, Buzzer, LED","ใช้ hysteresis กันรีเลย์เปิด-ปิดรัว และ non-blocking นับเวลาประตู"],
+["h","ระบบจอดรถ OLED + Buzzer","HC-SR04 วัดระยะ แสดงระดับ/ระยะบน OLED Buzzer ถี่ตามระยะ โดยหน้าจอไม่กระตุกและไม่ใช้ sleep ค้าง","ESP32, HC-SR04, OLED, Buzzer","แยกรอบอ่านเซนเซอร์ รอบอัปเดตจอ และรอบ Buzzer ออกจากกัน"],
+["h","ปุ่มกดด้วย Interrupt + Timer","ใช้ Pin.irq ตรวจปุ่มและ machine.Timer กะพริบ LED ปุ่มเปลี่ยนความถี่ 1/2/4 Hz ห้ามเขียน print หนักใน ISR","ESP32, Pushbutton, LED","ใน ISR ตั้ง flag สั้นๆ แล้วไปประมวลผลในลูปหลัก พร้อม debounce"],
+["h","นาฬิกาจับเวลา Stopwatch","OLED แสดงเวลา mm:ss.cc ปุ่ม Start/Stop และปุ่ม Lap/Reset เก็บ Lap ล่าสุด 3 ค่า","ESP32, OLED, Pushbutton x2","ใช้ ticks_ms เก็บเวลาสะสม และจัดการสถานะ run/stop"],
+["h","นาฬิกาปลุกตั้งด้วยปุ่ม","ใช้ RTC ภายในแสดงเวลาบน OLED ตั้งเวลาปลุกด้วยปุ่ม ± เมื่อถึงเวลา Buzzer ดัง กดปุ่มเพื่อหยุด","ESP32, OLED, Pushbutton x3, Buzzer","ใช้ machine.RTC() ตั้งเวลาเริ่มเอง (ไม่ต้องใช้อินเทอร์เน็ต) และ state machine โหมดแสดง/ตั้งค่า"],
+["h","สถานีอากาศหลายหน้าจอ","DHT22 + LDR แสดงบน OLED 3 หน้า (อุณหภูมิ/ความชื้น/แสง) ปุ่มสลับหน้า และเตือนเมื่อเกินเกณฑ์","ESP32, DHT22, LDR, OLED, Pushbutton, LED","แยกฟังก์ชันอ่านค่า วาดหน้า และจัดการปุ่มให้ชัดเจน"],
+["h","Data Logger ในหน่วยความจำ","เก็บค่า Potentiometer ทุก 1 วินาที 20 ค่าล่าสุด คำนวณ min/max/avg ปุ่มกดดูสรุปทาง Serial หรือ OLED","ESP32, Potentiometer, Pushbutton, OLED (ไม่บังคับ)","ใช้ list แบบวงกลมหรือ pop(0) และต้องไม่พลาดการกดปุ่มระหว่างรอ"],
+["h","ควบคุมความร้อนแบบสัดส่วน (P-Control)","DHT22 ตั้งค่าเป้าหมายด้วย Potentiometer 20–40°C ใช้ LED PWM เป็นฮีตเตอร์ ยิ่งต่ำกว่าเป้ายิ่งสว่าง","ESP32, DHT22, Potentiometer, LED, OLED","duty = Kp × error แล้ว clamp 0–1023 และแสดงค่า set/actual"],
+["h","เกมวัดปฏิกิริยา","LED ติดแบบสุ่มเวลา 1–4 วินาที ผู้เล่นกดปุ่มให้เร็วที่สุด แสดงเวลา (ms) และสถิติดีที่สุดบน OLED กดก่อนไฟติด = แพ้","ESP32, LED, Pushbutton, OLED, Buzzer","ใช้ urandom/random และ ticks_us วัดเวลา แยกกรณีกดก่อนเวลา"],
+["h","เกม Simon Says","LED 4 สี + 4 ปุ่ม + Buzzer เกมสุ่มลำดับยาวขึ้นทุกรอบ ผู้เล่นกดตาม ผิดแล้วจบเกม แสดงรอบสูงสุด","ESP32, LED x4, Pushbutton x4, Buzzer","เก็บลำดับใน list ให้แต่ละสีมีโทนเสียงเฉพาะ"],
+["h","เครื่องคิดเลขคีย์แพด","ใช้ Keypad 4x4 รับตัวเลขและ + − × ÷ แสดงบน LCD1602 เครื่องหมาย = แสดงผล C ล้างค่า","ESP32, Keypad 4x4, LCD1602 I2C","สแกนแถว/คอลัมน์เอง และจัดการหารด้วยศูนย์"],
+["h","ระบบความปลอดภัยหลายเซนเซอร์","DHT22 (ร้อน) + HC-SR04 (มีคนเข้าใกล้) + Potentiometer (ตั้งเกณฑ์) แบ่งระดับเตือน ปกติ/เฝ้าระวัง/อันตราย ด้วย LED และ Buzzer","ESP32, DHT22, HC-SR04, Potentiometer, LED x3, Buzzer","ออกแบบตารางเงื่อนไข/ลำดับความสำคัญของการเตือนก่อนเขียนโค้ด"],
+["h","หลายงานพร้อมกันด้วย uasyncio","ใช้ uasyncio สร้าง 3 task: อ่าน DHT22 ทุก 2 วินาที, กะพริบ LED, ตรวจปุ่มเพื่อเปลี่ยนโหมด ทำงานพร้อมกันได้ไม่บล็อกกัน","ESP32, DHT22, LED, Pushbutton, OLED","ใช้ await asyncio.sleep_ms ใน task และแชร์ข้อมูลผ่านตัวแปรร่วม"]
+];
+
+function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function pick(level,n,r){
+  var idx=[];B.forEach(function(q,i){if(q[0]===level)idx.push(i)});
+  for(var i=idx.length-1;i>0;i--){var j=Math.floor(r()*(i+1));var t=idx[i];idx[i]=idx[j];idx[j]=t}
+  return idx.slice(0,n);
+}
+function gen(id){
+  var r=rng(hash(SALT+"|"+id.toLowerCase()));
+  return pick("e",1,r).concat(pick("m",3,r),pick("h",1,r));
+}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function code(i){var l=B[i][0],c=0;for(var k=0;k<=i;k++)if(B[k][0]===l)c++;return l.toUpperCase()+(c<10?"0":"")+c}
+
+var cur=null,txt="";
+var $=function(x){return document.getElementById(x)};
+
+var R={},rl=[];
+try{rl=JSON.parse($("roster").textContent)||[]}catch(e){rl=[]}
+rl.forEach(function(r){R[String(r[0]).toLowerCase()]=r[1]});
+function nameOf(id){return R[id.toLowerCase()]||""}
+function show(id){
+  var sel=gen(id);cur=id;var nm=nameOf(id);
+  $("nm").textContent=nm||"(ไม่มีชื่อในระบบ)";
+  $("who").textContent="รหัสนักเรียน: "+id+" · ชุดโจทย์ 5 ข้อ";
+  var html="",t="ชุดโจทย์ปฏิบัติการ ESP32 (MicroPython / Wokwi)\nรหัสนักเรียน: "+id+(nm?"\nชื่อ: "+nm:"")+"\n";
+  sel.forEach(function(i,n){
+    var q=B[i];
+    html+='<article class="card q"><span class="tag '+q[0]+'">'+LV[q[0]]+'</span><span class="k">ข้อ '+(n+1)+' · '+code(i)+'</span><h3>'+esc(q[1])+'</h3><p><span class="k">งานที่ต้องทำ:</span> '+esc(q[2])+'</p><p><span class="k">อุปกรณ์บน Wokwi:</span> '+esc(q[3])+'</p><p><span class="k">เกณฑ์/คำใบ้:</span> '+esc(q[4])+'</p></article>';
+    t+="\nข้อ "+(n+1)+" ["+LV[q[0]]+" · "+code(i)+"] "+q[1]+"\n- งาน: "+q[2]+"\n- อุปกรณ์: "+q[3]+"\n- คำใบ้: "+q[4]+"\n";
+  });
+  txt=t;$("list").innerHTML=html;
+  $("s1").classList.add("hide");$("s2").classList.remove("hide");
+  window.scrollTo(0,0);
+}
+function submit(){
+  var v=$("sid").value.trim();
+  if(!v){$("err").textContent="กรุณากรอกรหัสนักเรียน";return}
+  if(!/^[0-9A-Za-z-]{4,12}$/.test(v)){$("err").textContent="รูปแบบไม่ถูกต้อง: ใช้ตัวเลข/ตัวอักษรอังกฤษ 4–12 ตัว";return}
+  if(rl.length&&!nameOf(v)){$("err").textContent="ไม่พบรหัสนี้ในรายชื่อ กรุณาตรวจสอบหรือแจ้งอาจารย์";return}
+  $("err").textContent="";show(v);
+}
+$("go").onclick=submit;
+$("sid").onkeydown=function(e){if(e.key==="Enter")submit()};
+$("back").onclick=function(){$("s2").classList.add("hide");$("s1").classList.remove("hide");$("cpok").textContent=""};
+$("cp").onclick=function(){
+  function done(){$("cpok").textContent="คัดลอกแล้ว ✓"}
+  function fb(){var a=document.createElement("textarea");a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand("copy");done()}catch(e){$("cpok").textContent="คัดลอกไม่สำเร็จ"}document.body.removeChild(a)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,fb)}else fb();
+};
+
+</script>
+</body>
+</html>
